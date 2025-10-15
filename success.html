@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Payment Successful</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f9fbfd;color:#222;margin:0;padding:0;}
+.wrap{max-width:760px;margin:50px auto;background:#fff;padding:25px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,0.06);text-align:center;}
+h1{color:#2b7cff;margin-bottom:6px;}
+p{color:#444;}
+.info{margin:14px 0;padding:12px;border:1px dashed #e0e8ff;border-radius:8px;background:#fbfdff;}
+.btn{padding:12px 20px;border-radius:8px;border:0;cursor:pointer;font-weight:600;background:#28a745;color:#fff;margin-top:12px;}
+.contact{margin-top:12px;color:#666;font-size:14px;display:none;}
+.room{margin-top:10px;display:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Payment Received ✅</h1>
+<p>Thank you! Your payment was successful.</p>
+
+<div class="info" id="txnInfo">Loading transaction details...</div>
+
+<!-- WhatsApp and Room Info -->
+<div class="contact" id="whatsappInfo">
+Contact on WhatsApp: <strong>+91-XXXXXXXXXX</strong>
+</div>
+
+<div class="room" id="roomInfo">
+Join your Room: <a href="https://meet.jit.si/desi-room-123" target="_blank">Click here</a>
+</div>
+
+</div>
+
+<script>
+function getParams(){
+  const params = {};
+  location.search.replace(/[?&]+([^=&]+)=([^&]*)/gi,function(m,k,v){params[k]=decodeURIComponent(v)});
+  return params;
+}
+
+function showInfo(){
+  const p = getParams();
+  const info = document.getElementById('txnInfo');
+  if(p.txnid && p.amount){
+      info.innerHTML='<strong>Txn ID:</strong> '+p.txnid+'<br>'+
+                     '<strong>Email:</strong> '+(p.email||'N/A')+'<br>'+
+                     '<strong>Amount:</strong> '+p.amount+'<br>'+
+                     '<strong>Time:</strong> '+new Date().toLocaleString();
+      document.getElementById('whatsappInfo').style.display='block';
+      document.getElementById('roomInfo').style.display='block';
+  } else {
+      info.innerHTML='Payment not detected. Please complete payment first.';
+  }
+}
+
+showInfo();
+</script>
+</body>
+</html>
